@@ -638,3 +638,27 @@ dialog::backdrop { background: rgba(1, 6, 20, 0.86); }
   /* Figma: offer top at 129 = header 80 + 49 */
   .hero { padding-top: calc(129 * var(--u)); }
 }
+
+/* Phone hero fills the screen, payments below the fold (owner pick C, 2026-12-18). */
+@media (max-width: 899.98px) {
+  .hero { min-height: max(568px, 100lvh); padding: 72px 16px 0; }
+  .hero__inner {
+    flex: none; max-width: 358px;
+    min-height: calc(max(568px, 100svh) - 72px - clamp(20px, 5svh, 44px));
+  }
+  .start { margin-top: auto; padding-top: 16px; gap: clamp(12px, calc(12px + (100svh - 600px) * 0.03), 18px); }
+
+  .offer { gap: clamp(4px, calc(4px + (100svh - 600px) * 0.015), 8px); }
+  .offer__wager .caps, .offer__upto, .offer__excl, .timer__label .caps { font-size: clamp(12px, calc(12px + (100svh - 600px) * 0.012), 14px); }
+  .offer__x { font-size: clamp(18px, calc(18px + (100svh - 600px) * 0.025), 23px); }
+  .offer__big { font-size: clamp(54px, calc(54px + (100svh - 600px) * 0.1), min(19vw, 78px)); line-height: 1; }
+  .offer__pill { font-size: clamp(26px, calc(30px + (100svh - 600px) * 0.025), min(8.6vw, 38px)); line-height: 1.17; padding: 0.13em 0.53em; }
+  .timer { margin-top: clamp(6px, calc(6px + (100svh - 600px) * 0.04), 14px); }
+  .timer__tile, .timer__sep { font-size: clamp(20px, calc(20px + (100svh - 600px) * 0.025), 26px); line-height: 1.2; }
+  /* the countdown label sits on the art on short phones: a soft shadow keeps it readable */
+  .timer__label .caps { text-shadow: 0 1px 8px rgba(1, 8, 30, 0.9); }
+  .start__email { height: clamp(56px, calc(56px + (100svh - 600px) * 0.04), 64px); font-size: clamp(16px, calc(16px + (100svh - 600px) * 0.012), 18px); }
+  .cta { height: clamp(54px, calc(54px + (100svh - 600px) * 0.05), 64px); padding: 0 clamp(16px, calc(16px + (100svh - 600px) * 0.06), 28px); font-size: clamp(16px, calc(16px + (100svh - 600px) * 0.015), 19px); }
+
+  .hero__bg img { object-position: 50% calc(100% + clamp(0px, (720px - 100svh) * 1, 56px)); }
+}
