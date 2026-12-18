@@ -5,7 +5,8 @@
 Smoke: 390, 320 and 1440 wide, no console error, no horizontal scroll,
 the offer and the CTA are inside the first screen, controls 44px.
 Sign-up: the dialog opens with the email filled, errors show for bad input,
-the demo note shows for good input, and no request leaves 127.0.0.1.
+the demo note shows for good input (Email tab, then Phone tab with a UK number
+sent as +447...), and no request leaves 127.0.0.1.
 
 Needs: pip install playwright && python -m playwright install chromium
 """
@@ -137,6 +138,47 @@ def main():
                     fails.append('%d: demo note text wrong' % w)
             except Exception:
                 fails.append('%d: demo state never showed' % w)
+            page.wait_for_timeout(300)
+
+            # phone tab (fresh page: the demo signs up once). An empty hero opens on
+            # Email (owner, 2026-12-18); arrows move between the tabs.
+            page.goto(url)
+            page.wait_for_load_state('networkidle')
+            page.click('#claim')
+            if page.get_attribute('#tab-email', 'aria-selected') != 'true' or not page.is_visible('#email') or page.is_visible('#phone'):
+                fails.append('%d: empty hero did not open on the Email tab' % w)
+            page.focus('#tab-email')
+            page.keyboard.press('ArrowLeft')
+            if page.evaluate('document.activeElement.id') != 'tab-phone' or not page.is_visible('#phone') or page.is_visible('#email'):
+                fails.append('%d: ArrowLeft did not move to the Phone tab' % w)
+            page.keyboard.press('ArrowRight')
+            if page.get_attribute('#tab-email', 'aria-selected') != 'true':
+                fails.append('%d: ArrowRight did not come back to Email' % w)
+            page.keyboard.press('ArrowLeft')
+            if page.get_attribute('#tab-phone', 'aria-selected') != 'true':
+                fails.append('%d: ArrowLeft did not go to Phone again' % w)
+            # bad UK number: inline error, aria-invalid, focus on it
+            page.fill('#phone', '07400 12345')
+            page.fill('#password', 'longenough')
+            page.check('#terms')
+            page.click('#form [type="submit"]')
+            if not page.is_visible('#phone-err') or page.get_attribute('#phone', 'aria-invalid') != 'true':
+                fails.append('%d: no inline error for a bad phone number' % w)
+            if page.evaluate('document.activeElement.id') != 'phone':
+                fails.append('%d: focus not on the bad phone number' % w)
+            fit = page.evaluate("(d => d.scrollHeight - d.clientHeight)(document.getElementById('reg'))")
+            if fit > 0: fails.append('%d: phone tab with an error scrolls %dpx' % (w, fit))
+            # valid UK number: sent as E.164 with method phone, demo state
+            page.evaluate("(r => { window.JPPlatform.register = f => { window.__sent = f; return r(f); }; })(window.JPPlatform.register)")
+            page.fill('#phone', '07400 123456')
+            page.click('#form [type="submit"]')
+            try:
+                page.wait_for_selector('#demo:not([hidden])', timeout=3000)
+            except Exception:
+                fails.append('%d: phone sign-up never reached the demo state' % w)
+            sent = page.evaluate('window.__sent || {}')
+            if sent.get('method') != 'phone' or sent.get('phone') != '+447400123456' or 'email' in sent:
+                fails.append('%d: phone sign-up sent %s' % (w, {k: v for k, v in sent.items() if k != 'password'}))
             page.wait_for_timeout(300)
             if errors: fails.append('%d: page errors %s' % (w, errors))
             if left: fails.append('%d: requests left the page %s' % (w, left))

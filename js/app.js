@@ -22,6 +22,7 @@
   var reg = $('reg');
   var form = $('form');
   var email = $('email');
+  var phone = $('phone');
   var password = $('password');
   var terms = $('terms');
   var formErr = $('form-err');
@@ -38,8 +39,35 @@
   $('start').addEventListener('submit', function (ev) {
     ev.preventDefault();
     email.value = $('start-email').value.trim();
+    /* Opens on Email (owner, 2026-12-18); Phone is one tap away. */
+    select('email');
     if (!reg.open) reg.showModal();
     (email.value ? password : email).focus();
+  });
+
+  /* ── Phone / Email tabs (WAI-ARIA tabs: arrows move and select, Home/End) ── */
+  var tabs = [$('tab-phone'), $('tab-email')];
+  var method = 'email';
+  function select(name, focusTab) {
+    method = name;
+    tabs.forEach(function (t) {
+      var on = t.id === 'tab-' + name;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focusTab) t.focus();
+    });
+    setError(name === 'phone' ? 'email' : 'phone', '');   // no stale error on the hidden field
+    showFormError('');
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t.id.slice(4)); });
+    t.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault();
+      select(tabs[(k + tabs.length) % tabs.length].id.slice(4), true);
+    });
   });
 
   /* ── form ── */
@@ -48,11 +76,20 @@
     email: 'Please enter a valid email address',
     password: 'Password must be at least 8 characters',
     terms: 'Please confirm you are 18+ and accept the terms',
+    phone: 'Please enter a valid phone number',
     exists: 'This email is already registered',
+    existsPhone: 'This phone number is already registered',
     recaptcha: 'Unfortunately, we could not verify your identity. Please try registering using a different browser or device.',
     generic: 'Something went wrong. Please try again.'
   };
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;   // IT's own rule (form-validations.js)
+
+  /* UK mobile, typed as 07xxx xxxxxx or 7xxx xxxxxx (spaces, dashes, brackets and a
+     pasted +44 / 0044 are fine): returns E.164 '+447xxxxxxxxx', or '' if it is not one. */
+  function ukPhone(v) {
+    var d = v.replace(/[\s().-]/g, '').replace(/^(\+|00)44/, '').replace(/^0/, '');
+    return /^7\d{9}$/.test(d) ? '+44' + d : '';
+  }
 
   function setError(name, text) {
     var field = form.querySelector('[data-field="' + name + '"]');
@@ -71,10 +108,17 @@
 
   function validate() {
     var ok = true;
-    var e = email.value.trim();
-    if (!e) { setError('email', MSG.required); ok = false; }
-    else if (!EMAIL_RE.test(e)) { setError('email', MSG.email); ok = false; }
-    else setError('email', '');
+    if (method === 'email') {
+      var e = email.value.trim();
+      if (!e) { setError('email', MSG.required); ok = false; }
+      else if (!EMAIL_RE.test(e)) { setError('email', MSG.email); ok = false; }
+      else setError('email', '');
+    } else {
+      var n = phone.value.trim();
+      if (!n) { setError('phone', MSG.required); ok = false; }
+      else if (!ukPhone(n)) { setError('phone', MSG.phone); ok = false; }
+      else setError('phone', '');
+    }
 
     var p = password.value;
     if (!p) { setError('password', MSG.required); ok = false; }
@@ -87,6 +131,7 @@
   }
 
   email.addEventListener('input', function () { setError('email', ''); showFormError(''); });
+  phone.addEventListener('input', function () { setError('phone', ''); showFormError(''); });
   password.addEventListener('input', function () { setError('password', ''); showFormError(''); });
   terms.addEventListener('change', function () { setError('terms', ''); });
 
@@ -106,14 +151,17 @@
       return;
     }
     submit.setAttribute('aria-busy', 'true');
-    window.JPPlatform.register({ email: email.value.trim(), password: password.value, promos: $('promos').checked })
+    var f = { method: method, password: password.value, promos: $('promos').checked };
+    if (method === 'email') f.email = email.value.trim(); else f.phone = ukPhone(phone.value);
+    var id = $(method);
+    window.JPPlatform.register(f)
       .catch(function (err) {
         submit.removeAttribute('aria-busy');
-        if (err && err.key === 'exists') { setError('email', MSG.exists); email.focus(); return; }
+        if (err && err.key === 'exists') { setError(method, method === 'email' ? MSG.exists : MSG.existsPhone); id.focus(); return; }
         if (err && err.key === 'recaptcha') { showFormError(MSG.recaptcha); return; }
-        /* as IT's template: the server's own message under the email field */
-        setError('email', (err && err.server) || MSG.generic);
-        email.focus();
+        /* as IT's template: the server's own message under the email / phone field */
+        setError(method, (err && err.server) || MSG.generic);
+        id.focus();
       });
   });
 }());
