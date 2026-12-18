@@ -9,6 +9,21 @@
   font-display: swap;
   src: url(../assets/fonts/inter-latin-var.woff2) format('woff2');
 }
+/* Outfit and Roboto (SIL OFL 1.1, Google Fonts), latin subset, as Figma uses them. */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../assets/fonts/outfit-latin-800.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../assets/fonts/roboto-latin-var.woff2) format('woff2');
+}
 
 :root {
   --page: #01081e;
@@ -27,6 +42,7 @@
   --legal: #8d8996;          /* Figma #65616a, raised to pass AA at 11px on --footer */
 
   --gold: #ffcc2e;
+  --orange: #ff8d24;
   --gold-ink: #1a1200;
   --sky: #7fd4ff;
   --green: #3be07a;
@@ -78,14 +94,14 @@ p, h1, h2 { margin: 0; }
 .header {
   position: absolute; inset: 0 0 auto; z-index: 3;
   height: var(--header-h);
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: space-between;
   padding: 0 16px;
   background: rgba(11, 27, 51, 0.7);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line-soft);
 }
-.header__logo { width: 73.7px; height: 36.2px; }
+.header__logo { width: 74px; height: 37px; }
 .header__actions { display: flex; gap: 8px; align-items: center; }
 .hbtn {
   min-height: 44px;
@@ -116,145 +132,144 @@ p, h1, h2 { margin: 0; }
 }
 .hbtn--login:hover .hbtn__box { background: rgba(255, 255, 255, 0.06); }
 .hbtn--login:active .hbtn__box { background: rgba(0, 0, 0, 0.25); }
-.flag { width: 20px; height: 10px; }
-.chev { width: 8px; height: 4px; opacity: 0.8; }
+.flag { width: 20px; height: 11px; }
+.chev { width: 8px; height: 5px; }
 
-/* ── hero ───────────────────────────────────────────────── */
+/* ── hero (Figma 164:2722, mobile 375 x 700) ─────────────── */
 
 .hero {
   position: relative;
   overflow: hidden;
   min-height: 700px;
-  padding: 85px 16px 28px;
+  padding: 72px 24px 89px;
   display: flex; flex-direction: column; align-items: center;
   isolation: isolate;
 }
-.hero__bg {
-  position: absolute; inset: 0; z-index: -2;
-}
+.hero__bg { position: absolute; inset: 0; z-index: -2; }
 .hero__bg img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 100%;
 }
-/* Figma 128:4397: the bottom 101px fade into the page colour. */
-.hero::after {
-  content: ''; position: absolute; inset: auto 0 0; height: 101px; z-index: -1;
-  background: linear-gradient(to top, var(--page), rgba(1, 8, 30, 0));
+/* Figma 164:2746 "BG gradient": blue to violet wash under the header. */
+.hero::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 56px; height: 522px; z-index: -1;
+  background: linear-gradient(to bottom, rgba(0, 28, 112, 0.9), rgba(61, 20, 115, 0.5) 50%, rgba(5, 8, 26, 0));
+  opacity: 0.8;
   pointer-events: none;
 }
+.hero__inner {
+  width: 100%; max-width: 327px;
+  display: flex; flex-direction: column; align-items: center;
+}
 
-.headline { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-.headline__kicker {
-  font-size: 13px; font-weight: 800; letter-spacing: 0.06em; line-height: 1;
+.offer { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.caps { font-family: 'Roboto', sans-serif; font-weight: 700; text-transform: uppercase; }
+.offer__wager {
+  display: flex; align-items: center; gap: 8px;
+  line-height: 18px; white-space: nowrap;
 }
-.headline__offer {
-  font-size: 36px; font-weight: 900; letter-spacing: -0.02em; line-height: 1;
-  white-space: nowrap;
-  background: linear-gradient(to bottom, #fff, #e3eaf5 55%, #9fb0c9);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 0 #1b2a4a) drop-shadow(0 2px 0 #0b1530) drop-shadow(0 0 16px rgba(127, 212, 255, 0.35));
-}
-.chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 204, 46, 0.7);
-  background: rgba(11, 27, 51, 0.6);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  font-size: 12px; line-height: 1;
-}
-.chip .flag { width: 18px; height: 9px; }
-.chip__muted { color: var(--chip-text); font-weight: 500; }
-.chip__win {
-  font-weight: 800;
-  background: linear-gradient(to right, #ffe16a, var(--green));
+.offer__wager .caps { color: rgba(255, 255, 255, 0.8); font-size: 13px; letter-spacing: 0.16em; }
+.offer__x { color: var(--orange); font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 18px; }
+.offer__title { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.offer__big {
+  font-family: 'Outfit', sans-serif; font-weight: 800;
+  font-size: 54px; line-height: 54px; letter-spacing: -0.02em; white-space: nowrap;
+  background: linear-gradient(to bottom, #fff, #8db8ff);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-
-/* ── main CTA ───────────────────────────────────────────── */
-
-.cta-wrap {
-  position: relative;
-  width: min(359px, 100%);
-  margin-top: 18px;
-  padding: 8px;
+.offer__upto { color: rgba(255, 255, 255, 0.75); font-size: 12px; line-height: 16px; letter-spacing: 0.24em; }
+.offer__spins { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 4px; }
+.offer__excl { color: var(--orange); font-size: 12px; line-height: 16px; letter-spacing: 0.24em; }
+.offer__pill {
+  padding: 4px 16px;
+  border-radius: 8px;
+  background: linear-gradient(to right, #e31a26, #ff3d3d);
+  font-family: 'Outfit', sans-serif; font-weight: 800;
+  font-size: 30px; line-height: 35px; white-space: nowrap;
 }
-/* Figma 128:4399 (and 128:2475): the ring is 8px clear of the button on every side
-   (pulse 0..80 around the button at 8..72), so it fills the wrap padding exactly. */
-.cta-wrap::before {
-  content: ''; position: absolute; inset: 0;
-  border: 2px solid rgba(255, 225, 77, 0.55);
-  border-radius: 40px;
-  box-shadow: 0 0 10px rgba(255, 208, 0, 0.6);
-  pointer-events: none;
+
+/* ── countdown (Figma "Countdown · 3 min") ─────────────────── */
+
+.timer {
+  margin-top: 6px;
+  display: flex; align-items: center; gap: 12px;
 }
+.timer__label { display: flex; align-items: center; gap: 8px; }
+.timer__dot { width: 8px; height: 8px; }
+.timer__label .caps { color: rgba(255, 255, 255, 0.8); font-size: 12px; line-height: 16px; letter-spacing: 0.16em; white-space: nowrap; }
+.timer__time { display: flex; align-items: center; gap: 6px; }
+.timer__tile, .timer__sep {
+  font-family: 'Outfit', sans-serif; font-weight: 800;
+  font-size: 20px; line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.timer__tile {
+  /* Figma draws the 1px border inside the 41 x 32 tile: padding is 4/8 minus it. */
+  padding: 3px 7px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 13, 31, 0.85);
+}
+.timer__sep { color: var(--orange); }
+
+/* ── email + CTA (Figma "Action") ─────────────────────────── */
+
+.start {
+  width: 100%;
+  /* Figma: 152px between countdown and field. A phone shorter than 700px
+     gives up that gap first, so the button stays in the first screen. */
+  margin-top: clamp(16px, calc(100svh - 475px), 152px);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.start__email {
+  width: 100%; height: 56px;
+  padding: 0 24px;
+  border: 0; border-radius: 28px;
+  background: #fff;
+  color: #33333d;
+  font-family: 'Roboto', sans-serif; font-weight: 500;
+  font-size: 16px; letter-spacing: 0.04em;
+}
+.start__email::placeholder { color: #33333d; opacity: 1; }
+.start__email:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .cta {
   position: relative;
-  width: 100%; height: 64px;
+  height: 54px; padding: 0 16px;
   display: flex; align-items: center; justify-content: center;
   border: 2px solid rgba(255, 255, 255, 0.95);
-  border-radius: 32px;
-  background: linear-gradient(to bottom, #fff59a, #ffdd1f 35%, #ffb800 70%, #ff9500);
+  border-radius: 36px;
+  background: linear-gradient(180deg, #fff59a 0%, #ffb05c 35%, #ff8d24 70%, #ff8d24 100%);
   box-shadow:
     inset 0 -5px 10px rgba(224, 122, 0, 0.45),
     inset 0 3px 3px rgba(255, 255, 255, 0.9),
     0 8px 14px rgba(0, 0, 0, 0.35),
-    0 0 80px rgba(255, 149, 0, 0.4),
-    0 0 40px rgba(255, 176, 0, 0.75),
-    0 0 16px rgba(255, 208, 0, 0.95);
-  color: #1a0f00;
-  font-size: 18px; font-weight: 800; letter-spacing: 0.08em; line-height: 1;
-  text-shadow: 0 1px 0 rgba(255, 246, 194, 0.8);
+    0 0 80px rgba(255, 128, 26, 0.4),
+    0 0 40px rgba(255, 128, 26, 0.75),
+    0 0 16px rgba(255, 128, 26, 0.95);
+  color: #1a1200;
+  font-size: 16px; font-weight: 800; letter-spacing: 0.08em; line-height: 1;
+  white-space: nowrap;
   transition: transform 0.16s var(--ease-out), filter 0.2s;
 }
 .cta:hover { filter: brightness(1.05); }
 .cta:active { transform: scale(0.98); }
 .cta:disabled { cursor: progress; filter: none; transform: none; }
-/* M3: Figma 128:4327 loading state, gold with a spinner before the label. */
 .cta[aria-busy='true'] { gap: 10px; }
 .cta[aria-busy='true']::before {
   content: ''; width: 16px; height: 16px; flex: none;
   border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%;
 }
-/* W1: nothing gold glows behind a popup. visibility keeps the layout still. */
-body:has(dialog[open]) .cta-wrap { visibility: hidden; }
-
+/* Nothing orange glows behind a popup. visibility keeps the layout still. */
+body:has(dialog[open]) .cta { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .cta-wrap::before { animation: pulse 1.8s ease-in-out infinite; }
   .cta[aria-busy='true']::before { animation: turn 0.8s linear infinite; }
 }
 @keyframes turn { to { transform: rotate(360deg); } }
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(1.02); }
-}
 
-/* ── timer ──────────────────────────────────────────────── */
-
-.timer {
-  margin-top: 20px;
-  display: flex; align-items: center; gap: 6px;
-  font-size: 12px; line-height: 1;
+/* No Figma frame under 375: the pill and the big figures shrink with the width. */
+@media (max-width: 359.98px) {
+  .offer__pill { font-size: 26px; line-height: 31px; }
 }
-.timer__star { width: 11px; height: 11px; }
-.timer__label { color: rgba(255, 255, 255, 0.7); font-weight: 500; }
-.timer__tile {
-  min-width: 30px;
-  padding: 4px 6px;
-  border-radius: var(--r-tile);
-  border: 1px solid rgba(255, 210, 63, 0.3);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-align: center;
-  font-variant-numeric: tabular-nums;
-  background-clip: padding-box;
-}
-.timer__tile span {
-  background: linear-gradient(to bottom, #fff1a8, #ffc21a);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.timer__sep { color: rgba(255, 210, 63, 0.8); font-size: 14px; font-weight: 800; }
-.timer__tz { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
 
 /* ── footer ─────────────────────────────────────────────── */
 
@@ -483,47 +498,78 @@ dialog::backdrop { background: rgba(1, 6, 20, 0.86); }
 .off p { color: var(--muted); font-size: 14px; line-height: 1.4; }
 .off a { color: var(--gold); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 
-/* ── desktop (frame 1440 x 940) ────────────────────────── */
+/* ── desktop (Figma 164:2550, hero 1440 x 754) ───────────── */
 
 @media (min-width: 900px) {
   :root {
     --header-h: 80px;
-    /* The hero is Figma's 1440 x 940 frame scaled by --u, so every desktop
-       size keeps Figma's composition (owner pick B, 2026-11-08). */
-    --u: min(calc(100vw / 1440), calc(100dvh / 940));
+    /* The hero is Figma's 1440 x 754 frame scaled by --u, so every desktop
+       size keeps Figma's composition (goo owner pick B). */
+    --u: min(calc(100vw / 1440), calc(100dvh / 754));
   }
   /* header content lines up with the scaled 1440 frame */
-  .header { padding: 0 max(80px, calc(50% - 640 * var(--u))); }
+  .header {
+    padding: 0 max(80px, calc(50% - 640 * var(--u)));
+    background: #070f1d;
+  }
   .header__logo { width: 105.4px; height: 51.8px; }
   .header__actions { gap: 12px; }
   .hbtn { font-size: 14px; }
   .hbtn--lang .hbtn__box { padding: 10px 14px 10px 12px; }
   .hbtn--login .hbtn__box { padding: 11px 18px; }
-  .flag { width: 22px; height: 11px; }
+  .flag { width: 22px; height: 12px; }
+  .chev { height: 4px; }
 
-  .hero { min-height: calc(940 * var(--u)); padding: calc(117 * var(--u)) 16px calc(40 * var(--u)); }
-  .hero::after { display: none; }
-  /* Figma bg 164:1968: 1440 x 754 art (exported @2x), spans the full width.
-     Final placement and wide-screen scaling come with the desktop build (step 3). */
-  .hero__bg { overflow: hidden; }
-  .hero__bg img {
-    position: absolute; left: 0; top: 0;
-    width: 100%; height: auto; aspect-ratio: 1440 / 754; max-width: none;
-    object-fit: cover;
+  /* Offer column: Figma x 190, y 129, 420 wide, inside the centred 1440 frame. */
+  .hero {
+    min-height: calc(754 * var(--u));
+    padding: calc(80px + 49 * var(--u)) 0 calc(24 * var(--u)) calc(50% - 530 * var(--u));
+    align-items: flex-start;
   }
-  .headline { gap: calc(12 * var(--u)); }
-  .headline__kicker { font-size: calc(24 * var(--u)); }
-  .headline__offer { font-size: calc(80 * var(--u)); filter: drop-shadow(0 4px 0 #1b2a4a) drop-shadow(0 4px 0 #0b1530) drop-shadow(0 0 37px rgba(127, 212, 255, 0.35)); }
-  .chip { gap: calc(10 * var(--u)); padding: calc(10 * var(--u)) calc(17 * var(--u)); font-size: max(12px, calc(14 * var(--u))); }
-  .chip .flag { width: calc(20 * var(--u)); height: calc(10 * var(--u)); }
-  .cta-wrap { width: calc(336 * var(--u)); padding: calc(8 * var(--u)); }
-  .cta { height: calc(72 * var(--u)); border-radius: calc(36 * var(--u)); font-size: calc(18 * var(--u)); }
-  .cta-wrap::before { border-radius: calc(44 * var(--u)); inset: 0; }
-  .timer { margin-top: calc(15 * var(--u)); gap: calc(6 * var(--u)); font-size: max(12px, calc(14 * var(--u))); }
-  .timer__tile { min-width: calc(37 * var(--u)); padding: calc(5 * var(--u)) calc(8 * var(--u)); font-size: max(13px, calc(16 * var(--u))); }
-  .timer__sep { font-size: max(13px, calc(16 * var(--u))); }
-  .timer__star { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
-  .timer__tz { font-size: max(10px, calc(11 * var(--u))); }
+  /* Figma bg 164:1968 spans the full width; it sits on the hero's bottom edge so
+     its fade meets the footer, and a short window crops its top under the header. */
+  .hero__bg img {
+    position: absolute; left: 0; bottom: 0;
+    width: 100%; height: auto; aspect-ratio: 1440 / 754; max-width: none;
+  }
+  /* Figma 164:2576: the wash runs left to right behind the offer. */
+  .hero::before {
+    top: var(--header-h); bottom: 0; height: auto; right: auto;
+    width: calc(1000 * var(--u) + 50% - 720 * var(--u));
+    background: linear-gradient(to right, rgba(13, 38, 117, 0.9), rgba(56, 20, 107, 0.5) 55%, rgba(5, 8, 26, 0));
+  }
+  .hero__inner { width: calc(420 * var(--u)); max-width: none; }
+  .offer { gap: calc(6 * var(--u)); }
+  .offer__wager { gap: calc(10 * var(--u)); line-height: calc(22 * var(--u)); padding-bottom: calc(14 * var(--u)); }
+  .offer__wager .caps { font-size: max(12px, calc(16 * var(--u))); }
+  .offer__x { font-size: calc(22 * var(--u)); }
+  .offer__title { gap: calc(6 * var(--u)); }
+  .offer__big { font-size: calc(94 * var(--u)); line-height: calc(84 * var(--u)); }
+  .offer__big + .offer__upto + .offer__big { line-height: calc(93.2 * var(--u)); }
+  .offer__upto { font-size: max(12px, calc(16 * var(--u))); line-height: calc(20 * var(--u)); }
+  .offer__spins { gap: calc(8 * var(--u)); padding-top: calc(6 * var(--u)); }
+  .offer__excl { font-size: max(12px, calc(16 * var(--u))); line-height: calc(20 * var(--u)); }
+  .offer__pill {
+    padding: calc(6 * var(--u)) calc(24 * var(--u));
+    border-radius: calc(10 * var(--u));
+    font-size: calc(44 * var(--u)); line-height: calc(51 * var(--u));
+  }
+  .timer { margin-top: calc(28 * var(--u)); gap: calc(16 * var(--u)); }
+  .timer__label .caps { font-size: max(12px, calc(14 * var(--u))); line-height: calc(18 * var(--u)); }
+  .timer__tile, .timer__sep { font-size: calc(24 * var(--u)); line-height: calc(28 * var(--u)); }
+  .timer__tile { padding: calc(6 * var(--u) - 1px) calc(10 * var(--u) - 1px); }
+  .start { margin-top: calc(12 * var(--u)); gap: calc(16 * var(--u)); }
+  .start__email {
+    height: max(44px, calc(64 * var(--u)));
+    border-radius: calc(32 * var(--u));
+    padding: 0 calc(32 * var(--u));
+    font-size: max(16px, calc(18 * var(--u)));
+  }
+  .cta {
+    width: calc(300 * var(--u)); height: max(44px, calc(72 * var(--u)));
+    border-radius: calc(36 * var(--u));
+    font-size: max(14px, calc(18 * var(--u)));
+  }
 
   .footer { padding: 60px 98px 48px; gap: 40px; }
   .pay { padding: 24px 20px; }

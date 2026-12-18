@@ -10,44 +10,64 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'self'">
   <link rel="icon" href="assets/img/ui/favicon.ico">
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=20261218.2">
+  <link rel="preload" href="assets/fonts/outfit-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css?v=20261218.3">
 </head>
 <body>
 
 <header class="header">
   <img class="header__logo" src="assets/img/ui/logo.svg" alt="Jackpot" width="105" height="52">
+  <div class="header__actions">
+    <!-- UK English is the only language: shown as Figma draws it, not a menu. -->
+    <span class="hbtn hbtn--lang" aria-label="Language: English (United Kingdom)">
+      <span class="hbtn__box">
+        <img class="flag" src="assets/img/ui/flag-uk.svg" alt="" width="22" height="11">EN<img class="chev" src="assets/img/ui/chevron.svg" alt="" width="10" height="7">
+      </span>
+    </span>
+    <!-- The real Log in address comes from the casino's /landing answer (step 4). -->
+    <a class="hbtn hbtn--login" data-link="login" href="https://jack-pot-uk.top/en"><span class="hbtn__box">Log in</span></a>
+  </div>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="offer">
     <picture class="hero__bg">
-      <source media="(min-width: 900px)" srcset="assets/img/bg-desktop.webp?v=20261218.2">
-      <img src="assets/img/bg-mobile.webp?v=20261218.2" alt="" width="1125" height="2100" fetchpriority="high">
+      <source media="(min-width: 900px)" srcset="assets/img/bg-desktop.webp?v=20261218.3" width="2880" height="1508">
+      <img src="assets/img/bg-mobile.webp?v=20261218.3" alt="" width="1125" height="2100" fetchpriority="high">
     </picture>
 
-    <div class="headline">
-      <p class="headline__kicker">WAGER X10</p>
-      <h1 class="headline__offer" id="offer">200% UP TO £500</h1>
-      <p class="chip">
-        <img class="flag" src="assets/img/ui/flag-uk.svg" alt="" width="18" height="9">
-        <span class="chip__win">EXCLUSIVE +120 FREE SPINS</span>
+    <div class="hero__inner">
+      <div class="offer">
+        <p class="offer__wager"><span class="caps">Wager</span><span class="offer__x">X10</span></p>
+        <h1 class="offer__title" id="offer">
+          <span class="offer__big">200%</span>
+          <span class="offer__upto caps">up to</span>
+          <span class="offer__big">£500</span>
+        </h1>
+        <p class="offer__spins">
+          <span class="offer__excl caps">Exclusive</span>
+          <span class="offer__pill">+120 FREE SPINS</span>
+        </p>
+      </div>
+
+      <p class="timer" role="timer" aria-label="Offer expires in 3 minutes">
+        <span class="timer__label" aria-hidden="true">
+          <img class="timer__dot" src="assets/img/ui/live-dot.svg" alt="" width="8" height="8">
+          <span class="caps">Offer expires in</span>
+        </span>
+        <span class="timer__time" aria-hidden="true">
+          <span class="timer__tile" data-t="m">03</span>
+          <span class="timer__sep">:</span>
+          <span class="timer__tile" data-t="s">00</span>
+        </span>
       </p>
-    </div>
 
-    <div class="cta-wrap">
-      <button class="cta" id="claim" type="button">CLAIM YOUR BONUS</button>
+      <form class="start" id="start" novalidate>
+        <label class="sr-only" for="start-email">Email</label>
+        <input class="start__email" id="start-email" name="email" type="email" placeholder="EMAIL" autocomplete="email" inputmode="email" required>
+        <button class="cta" id="claim" type="submit">CLAIM YOUR BONUS</button>
+      </form>
     </div>
-
-    <p class="timer" aria-label="Offer ends in 23 hours 59 minutes">
-      <img class="timer__star" src="assets/img/ui/star.webp?v=20261218.2" alt="" width="13" height="13">
-      <span class="timer__label">Offer ends in</span>
-      <span class="timer__tile" aria-hidden="true"><span data-t="h">23</span></span>
-      <span class="timer__sep" aria-hidden="true">:</span>
-      <span class="timer__tile" aria-hidden="true"><span data-t="m">59</span></span>
-      <span class="timer__sep" aria-hidden="true">:</span>
-      <span class="timer__tile" aria-hidden="true"><span data-t="s">59</span></span>
-      <span class="timer__tz">GMT</span>
-    </p>
   </section>
 </main>
 
@@ -76,6 +96,6 @@
   <p class="legal">18+ only. Please gamble responsibly.</p>
 </footer>
 
-<script src="js/app.js?v=20261218.2"></script>
+<script src="js/app.js?v=20261218.3"></script>
 </body>
 </html>
