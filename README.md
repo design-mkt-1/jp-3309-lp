@@ -28,5 +28,5 @@ python tools/check.py </dev/null     # smoke at 390/320/1440
   The client gets a separate zip for the casino's landing system.
 - **Cache.** Every change to `css/main.css` or `js/app.js` bumps the `?v=` on
   both references in `index.html` (one shared value, e.g. `?v=20261218.1`).
-- Fonts: Inter, Outfit 800 and Roboto, latin subsets, all SIL OFL 1.1 (`assets/fonts/OFL.txt`).
+- Fonts: Inter, Outfit 800 and Roboto, latin subsets from Google Fonts, all SIL OFL 1.1. `assets/fonts/OFL.txt` is the licence text with the Inter notice; Outfit and Roboto use the same licence.
 - Footer legal text: "18+ only. Please gamble responsibly." until Jackpot's text arrives.
