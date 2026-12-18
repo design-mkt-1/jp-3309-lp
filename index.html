@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/img/ui/favicon.ico">
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit-latin-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=20261218.3">
+  <link rel="stylesheet" href="css/main.css?v=20261218.4">
 </head>
 <body>
 
@@ -32,8 +32,8 @@
 <main>
   <section class="hero" aria-labelledby="offer">
     <picture class="hero__bg">
-      <source media="(min-width: 900px)" srcset="assets/img/bg-desktop.webp?v=20261218.3" width="2880" height="1508">
-      <img src="assets/img/bg-mobile.webp?v=20261218.3" alt="" width="1125" height="2100" fetchpriority="high">
+      <source media="(min-width: 900px)" srcset="assets/img/bg-desktop.webp?v=20261218.4" width="2880" height="1508">
+      <img src="assets/img/bg-mobile.webp?v=20261218.4" alt="" width="1125" height="2100" fetchpriority="high">
     </picture>
 
     <div class="hero__inner">
@@ -96,6 +96,75 @@
   <p class="legal">18+ only. Please gamble responsibly.</p>
 </footer>
 
-<script src="js/app.js?v=20261218.3"></script>
+<!-- Register: Figma 164:1996, Email tab only (164:2151 / 164:2427 default, 164:2206 / 164:2482 error).
+     No Phone tab and no tab switcher: the platform only has registration/email. -->
+<dialog id="reg" aria-labelledby="reg-title">
+  <div class="panel reg" tabindex="-1">
+    <picture class="panel__glow" aria-hidden="true">
+      <source media="(min-width: 900px)" srcset="assets/img/ui/glow-d.svg?v=20261218.4" width="542" height="344">
+      <img src="assets/img/ui/glow-m.svg?v=20261218.4" alt="" width="464" height="295">
+    </picture>
+    <button class="close" type="button" data-close aria-label="Close"><img src="assets/img/ui/close.svg?v=20261218.4" alt="" width="32" height="32"></button>
+
+    <div class="mini" aria-label="Ultra low wager X10, 200% up to £500, exclusive +120 free spins">
+      <p class="mini__wager" aria-hidden="true"><span class="caps">Ultra low wager</span><span class="mini__x">X10</span></p>
+      <p class="mini__title" aria-hidden="true"><span class="mini__big">200%</span><span class="mini__upto caps">up to</span><span class="mini__big mini__big--sm">£500</span></p>
+      <p class="mini__spins" aria-hidden="true"><span class="mini__excl caps">Exclusive</span><span class="mini__pill">+120 FREE SPINS</span></p>
+    </div>
+    <div class="divider"></div>
+    <h2 class="reg__title" id="reg-title">Create your account</h2>
+
+    <form class="form" id="form" novalidate>
+      <div class="field" data-field="email">
+        <label class="field__label" for="email">Email address</label>
+        <div class="input">
+          <img class="ico" src="assets/img/ui/mail.svg?v=20261218.4" alt="" width="20" height="20"><img class="ico ico--err" src="assets/img/ui/mail-err.svg?v=20261218.4" alt="" width="20" height="20">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-err" required>
+        </div>
+        <p class="err" id="email-err" hidden><img src="assets/img/ui/alert.svg?v=20261218.4" alt="" width="20" height="20"><span></span></p>
+      </div>
+
+      <div class="field" data-field="password">
+        <label class="field__label" for="password">Password</label>
+        <div class="input">
+          <img class="ico" src="assets/img/ui/lock.svg?v=20261218.4" alt="" width="20" height="20"><img class="ico ico--err" src="assets/img/ui/lock-err.svg?v=20261218.4" alt="" width="20" height="20">
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Min. 8 characters" aria-describedby="password-err" minlength="8" required>
+          <button class="eye" type="button" id="eye" aria-label="Show password" aria-pressed="false"><img src="assets/img/ui/eye.svg?v=20261218.4" alt="" width="20" height="20"></button>
+        </div>
+        <p class="err" id="password-err" hidden><img src="assets/img/ui/alert.svg?v=20261218.4" alt="" width="20" height="20"><span></span></p>
+      </div>
+
+      <div class="field" data-field="terms">
+        <label class="consent">
+          <input type="checkbox" id="terms" aria-describedby="terms-err">
+          <span class="consent__box" aria-hidden="true"></span>
+          <!-- Terms and Privacy addresses come from the casino's /landing answer. -->
+          <span>I am 18+ and accept the <a data-link="terms" href="https://jack-pot-uk.top/en" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a data-link="privacy" href="https://jack-pot-uk.top/en" target="_blank" rel="noopener">Privacy Policy</a></span>
+        </label>
+        <p class="err" id="terms-err" hidden><img src="assets/img/ui/alert.svg?v=20261218.4" alt="" width="20" height="20"><span></span></p>
+      </div>
+
+      <!-- Not in Figma: the owner asked for an unticked promos choice. -->
+      <label class="consent">
+        <input type="checkbox" id="promos">
+        <span class="consent__box" aria-hidden="true"></span>
+        <span>Send me bonuses and news by email</span>
+      </label>
+
+      <button class="btn" type="submit">CLAIM YOUR BONUS</button>
+      <p class="form__error" id="form-err" role="alert" hidden></p>
+    </form>
+    <p class="demo" id="demo" role="status" tabindex="-1" hidden></p>
+
+    <div class="reg__foot">
+      <p class="reg__login">Already have an account? <a data-link="login" href="https://jack-pot-uk.top/en">Log in</a></p>
+      <p class="trust"><img src="assets/img/ui/lock-small.svg?v=20261218.4" alt="" width="20" height="20">Your data is protected with 256-bit SSL encryption</p>
+      <p class="recaptcha-note">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/platform.js?v=20261218.4"></script>
+<script src="js/app.js?v=20261218.4"></script>
 </body>
 </html>
