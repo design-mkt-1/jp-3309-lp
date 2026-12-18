@@ -503,13 +503,12 @@ dialog::backdrop { background: rgba(1, 6, 20, 0.86); }
 
   .hero { min-height: calc(940 * var(--u)); padding: calc(117 * var(--u)) 16px calc(40 * var(--u)); }
   .hero::after { display: none; }
-  /* The art spans the full width at Figma's 1440 ratio (1 art px = 100vw / 1920)
-     and moves up so the wheel sits where Figma puts it (art y 733 = frame y 550). */
+  /* Figma bg 164:1968: 1440 x 754 art (exported @2x), spans the full width.
+     Final placement and wide-screen scaling come with the desktop build (step 3). */
   .hero__bg { overflow: hidden; }
   .hero__bg img {
-    position: absolute; left: 0;
-    top: min(0px, calc(550 * var(--u) - 100vw * 733.3 / 1920));
-    width: 100%; height: auto; aspect-ratio: 1920 / 1253; max-width: none;
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: auto; aspect-ratio: 1440 / 754; max-width: none;
     object-fit: cover;
   }
   .headline { gap: calc(12 * var(--u)); }
